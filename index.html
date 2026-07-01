@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zulf-e-Aksiir — Pure Hair Elixir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET & BASE ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+::selection{background:var(--gold);color:var(--forest)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ─── TOKENS ─── */
+:root{
+  --forest:   #192E22;
+  --forest-2: #24402F;
+  --moss:     #2D5C40;
+  --gold:     #C49428;
+  --gold-lt:  #E8C56A;
+  --gold-pale:#F5E9C0;
+  --amber:    #7A3D16;
+  --cream:    #F6F0E2;
+  --parch:    #EBE0CA;
+  --ink:      #140E08;
+  --ink-60:   rgba(20,14,8,.60);
+  --ink-35:   rgba(20,14,8,.35);
+  --white-10: rgba(255,255,255,.10);
+  --white-20: rgba(255,255,255,.20);
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+  background:transparent;
+  transition:background .4s ease, box-shadow .4s ease;
+}
+nav.lit{background:var(--cream);box-shadow:0 1px 0 rgba(20,14,8,.10)}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;letter-spacing:.04em;
+  color:var(--gold-lt);
+  transition:color .3s;
+}
+nav.lit .logo{color:var(--forest)}
+.nav-tabs{display:flex;gap:0}
+.nav-tab{
+  padding:6px 22px;
+  font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.62);
+  position:relative;
+  transition:color .25s;
+}
+nav.lit .nav-tab{color:var(--ink-60)}
+.nav-tab::after{
+  content:'';position:absolute;bottom:-3px;left:22px;right:22px;height:1px;
+  background:var(--gold);transform:scaleX(0);transition:transform .25s;
+}
+.nav-tab.active{color:var(--gold-lt)}
+nav.lit .nav-tab.active{color:var(--forest)}
+.nav-tab.active::after{transform:scaleX(1)}
+.nav-wa{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 20px;
+  background:var(--gold);color:var(--forest);
+  font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:2px;
+  transition:background .25s;
+}
+.nav-wa svg{width:14px;height:14px;fill:var(--forest)}
+.nav-wa:hover{background:var(--gold-lt)}
+
+/* Mobile nav toggle */
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:6px;background:transparent;border:1px solid transparent;transition:background .18s;cursor:pointer;margin-left:auto}
+.nav-toggle-box{display:inline-block;width:18px;height:14px;position:relative}
+.nav-toggle-inner, .nav-toggle-inner::before, .nav-toggle-inner::after{content:'';display:block;position:absolute;height:2px;background:var(--gold-pale);left:0;right:0;border-radius:2px}
+.nav-toggle-inner{top:50%;transform:translateY(-50%)}
+.nav-toggle-inner::before{top:-6px}
+.nav-toggle-inner::after{top:6px}
+
+/* ─── PAGE SYSTEM ─── */
+.page{display:none}
+.page.active{display:block}
+
+/* ─── SHARED ─── */
+.eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;display:block;
+}
+.disp{font-family:'Cormorant Garamond',serif}
+.section{padding:100px 5vw}
+.wrap{max-width:1200px;margin:0 auto}
+
+/* ─── PARTICLE CANVAS ─── */
+#particles{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+}
+
+/* ═══════════════════════════════════════
+   PAGE 1 — HOME
+═══════════════════════════════════════ */
+
+/* Hero */
+.hero{
+  position:relative;
+  /* allow hero to scale on short/tall viewports without forcing an oversized minimum */
+  height:auto;min-height:clamp(55vh,640px,100vh);
+  background:var(--forest);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:48px 0;
+}
+.hero-leaves{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:48px;width:100%;max-width:1200px;padding:0 5vw;
+}
+.hero-left{text-align:right}
+.hero-right{text-align:left}
+
+.hero-badge{
+  font-family:'Space Mono',monospace;font-size:.62rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;display:block;
+  opacity:.85;
+}
+.hero-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,3.6vw,3.5rem);
+  font-weight:400;line-height:1.12;color:var(--gold-pale);
+}
+.hero-headline em{font-style:italic;color:var(--gold-lt)}
+.hero-sub{
+  font-size:.88rem;font-weight:300;line-height:1.9;
+  color:rgba(245,233,192,.52);margin-top:18px;max-width:260px;
+}
+.hero-right .hero-sub{margin-left:0}
+.hero-left .hero-sub{margin-left:auto}
+
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-left .hero-ctas{justify-content:flex-end}
+
+.btn-gold{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 26px;background:var(--gold);color:var(--forest);
+  font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:2px;transition:background .25s,transform .25s;
+}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px)}
+.btn-outline-lt{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 24px;border:1px solid rgba(245,233,192,.3);
+  color:rgba(245,233,192,.7);
+  font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:2px;transition:all .25s;
+}
+.btn-outline-lt:hover{border-color:var(--gold);color:var(--gold-lt)}
+
+/* Bottle SVG container */
+.bottle-wrap{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  filter:drop-shadow(0 40px 80px rgba(196,148,40,.22));
+}
+.bottle-glow{
+  position:absolute;top:50%;left:50%;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(196,148,40,.18) 0%,transparent 70%);
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+.hero-bottle-svg{width:140px;max-width:32vw;height:auto;position:relative;z-index:1}
+
+/* Scrolldown cue */
+.scroll-cue{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(245,233,192,.35);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  z-index:2;animation:bobScroll 2.4s ease-in-out infinite;
+}
+.scroll-cue svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4}
+@keyframes bobScroll{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* Three-word strip */
+.strip{
+  background:var(--forest-2);
+  padding:26px 0;
+  border-top:1px solid rgba(196,148,40,.15);
+  border-bottom:1px solid rgba(196,148,40,.15);
+}
+.strip-inner{
+  display:flex;justify-content:center;align-items:center;gap:0;
+  max-width:640px;margin:0 auto;
+}
+.strip-word{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-lt);padding:0 40px;
+}
+.strip-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.5;flex-shrink:0}
+
+/* Benefits */
+.benefits{background:var(--cream);padding:100px 5vw}
+.benefits-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(20,14,8,.10);
+  margin-top:52px;
+}
+.benefit-card{
+  background:var(--cream);padding:46px 36px;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.benefit-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s ease;
+}
+.benefit-card:hover{background:var(--parch)}
+.benefit-card:hover::before{transform:scaleX(1)}
+.benefit-icon{
+  width:50px;height:50px;margin-bottom:26px;
+}
+.benefit-icon svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.benefit-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.55rem;font-weight:600;margin-bottom:13px;color:var(--forest);
+}
+.benefit-desc{font-size:.88rem;line-height:1.82;color:var(--ink-60);font-weight:300}
+
+/* Ingredient marquee */
+.ingr-belt{
+  background:var(--forest);padding:60px 0;overflow:hidden;
+}
+.ingr-label{
+  text-align:center;margin-bottom:36px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-style:italic;font-weight:400;
+  color:rgba(232,197,106,.55);letter-spacing:.08em;
+}
+.ingr-track{
+  display:flex;gap:0;
+  animation:marqueeIngr 28s linear infinite;
+  width:max-content;
+}
+.ingr-track:hover{animation-play-state:paused}
+.ingr-item{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:0 44px;border-right:1px solid rgba(196,148,40,.18);flex-shrink:0;
+}
+.ingr-icon{width:40px;height:40px}
+.ingr-icon svg{width:100%;height:100%;stroke:var(--gold-lt);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.ingr-name{
+  font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:500;
+  color:rgba(245,233,192,.65);letter-spacing:.06em;white-space:nowrap;
+}
+@keyframes marqueeIngr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Testimonials */
+.testimonials{background:var(--parch);padding:100px 5vw}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px;background:rgba(20,14,8,.10)}
+.tcard{
+  background:var(--parch);padding:46px 40px;
+  transition:background .3s;
+}
+.tcard:hover{background:var(--cream)}
+.tcard-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.22rem;font-style:italic;font-weight:400;line-height:1.72;
+  color:var(--forest);margin-bottom:28px;
+}
+.tcard-quote::before{content:'\201C';color:var(--gold);font-size:2.4rem;line-height:.4;vertical-align:-.5rem;margin-right:4px}
+.t-author{display:flex;align-items:center;gap:14px}
+.t-avatar{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:.95rem;
+  color:var(--forest);background:var(--gold);flex-shrink:0;
+}
+.t-name{font-weight:600;font-size:.84rem;color:var(--ink)}
+.t-loc{font-size:.74rem;color:var(--ink-35);margin-top:2px}
+.t-stars{display:flex;gap:3px;margin-bottom:8px}
+.t-stars svg{width:11px;height:11px;fill:var(--gold)}
+
+/* Home CTA */
+.home-cta{
+  background:var(--forest);padding:110px 5vw;
+  text-align:center;position:relative;overflow:hidden;
+}
+.home-cta::before{
+  content:'';position:absolute;top:50%;left:50%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(196,148,40,.08) 0%,transparent 70%);
+  transform:translate(-50%,-50%);
+}
+.home-cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.4vw,3rem);font-weight:400;
+  color:var(--gold-pale);line-height:1.22;margin-bottom:16px;position:relative;
+}
+.home-cta-title em{font-style:italic;color:var(--gold-lt)}
+.home-cta-sub{
+  font-size:.9rem;font-weight:300;color:rgba(245,233,192,.48);
+  max-width:400px;margin:0 auto 36px;line-height:1.8;position:relative;
+}
+
+/* ═══════════════════════════════════════
+   PAGE 2 — PRODUCT
+═══════════════════════════════════════ */
+.product-hero{
+  background:var(--forest);
+  padding:130px 5vw 90px;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:80px;
+  max-width:1200px;margin:0 auto;
+}
+.product-hero-img{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.product-hero-img::before{
+  content:'';position:absolute;
+  width:340px;height:340px;border-radius:50%;
+  border:1px solid rgba(196,148,40,.15);
+}
+.product-hero-img::after{
+  content:'';position:absolute;
+  width:240px;height:240px;border-radius:50%;
+  border:1px solid rgba(196,148,40,.10);
+}
+.product-bottle-lg{width:180px;position:relative;z-index:1;filter:drop-shadow(0 30px 60px rgba(196,148,40,.25))}
+.product-copy{}
+.product-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,3.8vw,3.8rem);font-weight:500;
+  color:var(--gold-pale);line-height:1.08;margin-bottom:10px;
+}
+.product-name em{font-style:italic;color:var(--gold-lt)}
+.product-tagline{
+  font-size:.88rem;font-weight:300;
+  color:rgba(245,233,192,.5);
+  margin-bottom:32px;line-height:1.7;
+}
+.price-tag{
+  display:inline-flex;align-items:baseline;gap:8px;
+  background:rgba(196,148,40,.12);border:1px solid rgba(196,148,40,.28);
+  padding:10px 20px;border-radius:2px;margin-bottom:32px;
+}
+.price-amount{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--gold-lt)}
+.price-cur{font-size:.8rem;color:rgba(245,233,192,.5);letter-spacing:.06em}
+.product-brief{
+  font-size:.88rem;font-weight:300;line-height:1.85;
+  color:rgba(245,233,192,.55);margin-bottom:36px;
+}
+.product-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Benefits list */
+.prod-benefits{background:var(--cream);padding:90px 5vw}
+.blist{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-top:48px;background:rgba(20,14,8,.08);
+}
+.bitem{
+  background:var(--cream);padding:34px 32px;
+  display:flex;align-items:flex-start;gap:20px;
+  transition:background .3s;
+}
+.bitem:hover{background:var(--parch)}
+.bitem-num{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.8rem;font-weight:300;
+  color:var(--gold);opacity:.5;flex-shrink:0;line-height:1;
+}
+.bitem-title{font-weight:600;font-size:.92rem;color:var(--forest);margin-bottom:6px}
+.bitem-desc{font-size:.84rem;font-weight:300;line-height:1.75;color:var(--ink-60)}
+
+/* Ingredients grid */
+.prod-ingr{background:var(--forest);padding:90px 5vw}
+.ingr-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(196,148,40,.15);
+  margin-top:48px;
+}
+.ingr-card{
+  background:var(--forest-2);padding:38px 30px;
+  transition:background .3s;
+}
+.ingr-card:hover{background:var(--moss)}
+.ingr-card-icon{width:44px;height:44px;margin-bottom:20px}
+.ingr-card-icon svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ingr-card-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;
+  font-weight:600;color:var(--gold-pale);margin-bottom:8px;
+}
+.ingr-card-role{font-size:.82rem;font-weight:300;color:rgba(245,233,192,.5);line-height:1.7}
+
+/* How to use */
+.how-use{background:var(--parch);padding:90px 5vw}
+.htu-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px;background:rgba(20,14,8,.10)}
+.htu-step{
+  background:var(--parch);padding:40px 32px;position:relative;
+  transition:background .3s;
+}
+.htu-step:hover{background:var(--cream)}
+.htu-n{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:4rem;font-weight:300;line-height:1;
+  color:rgba(196,148,40,.18);margin-bottom:20px;
+}
+.htu-title{font-weight:600;font-size:.92rem;color:var(--forest);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.htu-desc{font-size:.86rem;font-weight:300;line-height:1.78;color:var(--ink-60)}
+
+/* ═══════════════════════════════════════
+   PAGE 3 — HOW IT'S MADE
+═══════════════════════════════════════ */
+.made-hero{
+  background:var(--forest);padding:140px 5vw 100px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.made-hero::before{
+  content:'';position:absolute;
+  top:-100px;left:50%;transform:translateX(-50%);
+  width:800px;height:800px;border-radius:50%;
+  border:1px solid rgba(196,148,40,.06);
+}
+.made-hero::after{
+  content:'';position:absolute;
+  top:-200px;left:50%;transform:translateX(-50%);
+  width:1100px;height:1100px;border-radius:50%;
+  border:1px solid rgba(196,148,40,.04);
+}
+.made-hero-eyebrow{
+  font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:18px;
+  position:relative;z-index:1;
+}
+.made-hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem,4.4vw,4.2rem);font-weight:400;
+  color:var(--gold-pale);line-height:1.1;
+  position:relative;z-index:1;
+}
+.made-hero-title em{font-style:italic;color:var(--gold-lt)}
+.made-hero-sub{
+  font-size:.92rem;font-weight:300;color:rgba(245,233,192,.45);
+  max-width:480px;margin:22px auto 0;line-height:1.85;
+  position:relative;z-index:1;
+}
+
+/* Process timeline */
+.process{background:var(--cream);padding:100px 5vw}
+.process-steps{margin-top:60px;display:flex;flex-direction:column;gap:0;position:relative}
+.process-steps::before{
+  content:'';position:absolute;left:44px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  opacity:.3;
+}
+.p-step{
+  display:grid;grid-template-columns:90px 1fr;gap:40px;
+  padding:44px 0;border-bottom:1px solid rgba(20,14,8,.08);
+  align-items:start;
+}
+.p-step:last-child{border-bottom:none}
+.p-step-icon{
+  width:88px;height:88px;border:1px solid rgba(20,14,8,.12);
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;transition:border-color .3s,background .3s;flex-shrink:0;
+}
+.p-step:hover .p-step-icon{border-color:var(--gold);background:var(--parch)}
+.p-step-icon svg{width:34px;height:34px;stroke:var(--forest);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.p-step:hover .p-step-icon svg{stroke:var(--amber)}
+.p-step-body{}
+.p-step-label{
+  font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+}
+.p-step-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.85rem;font-weight:500;color:var(--forest);margin-bottom:12px;
+}
+.p-step-desc{font-size:.88rem;font-weight:300;line-height:1.85;color:var(--ink-60);max-width:560px}
+
+/* Purity pledge */
+.pledge{background:var(--forest-2);padding:100px 5vw}
+.pledge-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(196,148,40,.12);margin-top:52px;
+}
+.pledge-card{
+  background:var(--forest-2);padding:44px 32px;
+  transition:background .3s;
+}
+.pledge-card:hover{background:var(--moss)}
+.pledge-card-symbol{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:3rem;font-weight:300;color:rgba(196,148,40,.25);
+  margin-bottom:18px;line-height:1;
+}
+.pledge-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:600;color:var(--gold-pale);margin-bottom:12px;
+}
+.pledge-card-desc{font-size:.84rem;font-weight:300;line-height:1.8;color:rgba(245,233,192,.45)}
+
+/* Closing CTA */
+.closing{background:var(--forest);padding:110px 5vw;text-align:center;position:relative;overflow:hidden}
+.closing::before{
+  content:'زلف اکسیر';
+  font-family:'Cormorant Garamond',serif;font-size:clamp(6rem,14vw,12rem);font-weight:700;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  color:rgba(196,148,40,.04);white-space:nowrap;pointer-events:none;
+  letter-spacing:.08em;
+}
+.closing-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.2vw,2.8rem);font-weight:400;
+  color:var(--gold-pale);line-height:1.24;margin-bottom:14px;
+  position:relative;z-index:1;
+}
+.closing-title em{font-style:italic;color:var(--gold-lt)}
+.closing-sub{
+  font-size:.88rem;font-weight:300;color:rgba(245,233,192,.45);
+  max-width:380px;margin:0 auto 36px;line-height:1.8;position:relative;z-index:1;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--ink);padding:60px 5vw 28px;
+}
+.foot-inner{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;
+  border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:44px;margin-bottom:24px;
+}
+.foot-logo{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.4rem;font-weight:600;color:var(--gold);margin-bottom:14px;
+}
+.foot-tagline{font-size:.82rem;font-weight:300;line-height:1.75;color:rgba(255,255,255,.35);max-width:240px}
+.foot-col-title{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px}
+.foot-links{display:flex;flex-direction:column;gap:10px}
+.foot-links a{font-size:.84rem;font-weight:300;color:rgba(255,255,255,.45);transition:color .2s}
+.foot-links a:hover{color:var(--gold)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.74rem;color:rgba(255,255,255,.25)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:40px}
+  .hero-left,.hero-right{text-align:center}
+  .hero-left .hero-sub,.hero-right .hero-sub{margin:14px auto 0}
+  .hero-left .hero-ctas,.hero-right .hero-ctas{justify-content:center}
+  .benefits-grid{grid-template-columns:1fr}
+  .product-hero{grid-template-columns:1fr;padding-top:110px}
+  .blist{grid-template-columns:1fr}
+  .ingr-grid{grid-template-columns:1fr 1fr}
+  .htu-steps{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  .pledge-grid{grid-template-columns:1fr}
+  .foot-inner{grid-template-columns:1fr}
+  /* Off-canvas mobile menu: keep hidden off-screen until opened */
+  .nav-tabs{
+    display:flex;flex-direction:column;position:fixed;top:64px;right:0;
+    width:82%;max-width:320px;height:calc(100vh - 64px);
+    padding:18px;gap:8px;background:var(--cream);box-shadow:-8px 8px 40px rgba(0,0,0,.18);
+    transform:translateX(100%);transition:transform .28s ease,z-index .01s;z-index:200;overflow:auto
+  }
+  .nav-tabs.open{transform:translateX(0)}
+  .nav-tabs .nav-tab{padding:12px 10px;border-bottom:1px solid rgba(20,14,8,.05);
+    color:var(--forest);font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:transparent}
+  .nav-tabs .nav-tab:hover{background:rgba(20,14,8,.02)}
+  .nav-tabs .nav-tab.active{color:var(--gold);}
+  .nav-toggle{display:flex}
+
+  nav{height:64px;padding:0 4vw}
+  .logo{font-size:1.05rem}
+  .nav-wa{padding:6px 12px;font-size:.72rem}
+  .hero-inner{gap:32px}
+  .hero-bottle-svg{width:110px}
+  .bottle-glow{width:200px;height:200px}
+}
+@media(max-width:640px){
+  .ingr-grid{grid-template-columns:1fr}
+  .strip-inner{flex-direction:column;gap:16px}
+  .product-hero{gap:40px}
+  .p-step{grid-template-columns:1fr}
+  .process-steps::before{display:none}
+
+  nav{height:60px;padding:0 4vw}
+  .logo{font-size:1rem}
+  .nav-wa{display:none}
+  .hero{min-height:55vh;padding:28px 0}
+  .hero-bottle-svg{width:90px}
+  .bottle-glow{width:160px;height:160px}
+}
+
+/* On very small screens, hide heavy decorative elements to improve clarity and performance */
+@media(max-width:420px){
+  .hero-leaves{display:none!important}
+  #particles{display:none!important}
+  .bottle-glow{display:none!important}
+  .hero{padding:18px 0;min-height:45vh}
+  .hero-headline{font-size:clamp(1.2rem,4.5vw,1.6rem)}
+  .hero-sub{max-width:100%;padding:0 6vw}
+}
+
+/* ─── REVEAL ANIMATION ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--d,0)*.12s)}
+.reveal.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ─── SVG DEFS (hidden ingredient/icon library) ─── -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+<defs>
+  <!-- Amla berry -->
+  <g id="i-amla"><circle cx="20" cy="20" r="7"/><circle cx="36" cy="18" r="6"/><circle cx="28" cy="32" r="7"/><path d="M20 13 Q24 6 30 8"/></g>
+  <!-- Hibiscus flower -->
+  <g id="i-hibiscus"><ellipse cx="20" cy="12" rx="5" ry="9" transform="rotate(-20 20 12)"/><ellipse cx="32" cy="10" rx="5" ry="9" transform="rotate(20 32 10)"/><ellipse cx="38" cy="22" rx="9" ry="5" transform="rotate(10 38 22)"/><ellipse cx="30" cy="34" rx="5" ry="9" transform="rotate(15 30 34)"/><ellipse cx="18" cy="34" rx="5" ry="9" transform="rotate(-15 18 34)"/><circle cx="26" cy="22" r="5"/></g>
+  <!-- Aloe vera -->
+  <g id="i-aloe"><path d="M24 40 C24 40 18 24 20 12 Q24 6 28 12 C30 24 24 40 24 40Z"/><path d="M24 38 C24 38 12 30 8 20 Q8 14 14 16 C18 26 24 38 24 38Z"/><path d="M24 38 C24 38 36 30 40 20 Q40 14 34 16 C30 26 24 38 24 38Z"/></g>
+  <!-- Coconut -->
+  <g id="i-coconut"><ellipse cx="24" cy="28" rx="16" ry="14"/><path d="M24 14 Q30 6 38 8 Q32 16 24 14Z"/><ellipse cx="22" cy="27" rx="5" ry="6" opacity=".3"/></g>
+  <!-- Onion -->
+  <g id="i-onion"><ellipse cx="24" cy="28" rx="14" ry="18"/><path d="M24 10 L24 4"/><path d="M18 12 C16 6 24 2 24 4 C24 2 32 6 30 12"/><path d="M12 22 Q14 14 24 12 Q34 14 36 22"/></g>
+  <!-- Oil drop -->
+  <g id="i-drop"><path d="M24 6 C30 16 38 24 38 30 A14 14 0 1 1 10 30 C10 24 18 16 24 6Z"/><line x1="24" y1="26" x2="24" y2="36"/></g>
+  <!-- Leaf -->
+  <g id="i-leaf"><path d="M8 40 C8 40 10 18 24 10 C38 18 40 40 40 40 C40 40 30 28 24 28 C18 28 8 40 8 40Z"/><line x1="24" y1="28" x2="24" y2="44"/></g>
+  <!-- Harvest icon -->
+  <g id="i-harvest"><path d="M12 36 C12 24 20 10 28 8 C36 10 44 24 44 36"/><path d="M28 8 L28 44"/><path d="M20 20 C20 20 28 16 36 20"/><path d="M16 30 C16 30 28 24 40 30"/></g>
+  <!-- Press icon -->
+  <g id="i-press"><rect x="10" y="20" width="36" height="28" rx="2"/><rect x="16" y="10" width="24" height="12" rx="2"/><line x1="22" y1="30" x2="22" y2="40"/><line x1="28" y1="30" x2="28" y2="40"/><line x1="34" y1="30" x2="34" y2="40"/></g>
+  <!-- Blend icon -->
+  <g id="i-blend"><circle cx="28" cy="28" r="18"/><path d="M20 28 Q28 20 36 28 Q28 36 20 28"/><circle cx="28" cy="28" r="4"/></g>
+  <!-- Bottle/seal icon -->
+  <g id="i-seal"><rect x="18" y="20" width="20" height="28" rx="4"/><rect x="22" y="14" width="12" height="8" rx="2"/><line x1="18" y1="32" x2="38" y2="32"/><path d="M24 38 L28 34 L32 38"/></g>
+</defs>
+</svg>
+
+<!-- ─── NAV ─── -->
+<nav id="main-nav">
+  <a href="#" class="logo" onclick="showPage('home');return false">Zulf-e-Aksiir</a>
+  <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="nav-toggle-box"><span class="nav-toggle-inner"></span></span>
+  </button>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('product')">Product</button>
+    <button class="nav-tab" onclick="showPage('made')">How It's Made</button>
+  </div>
+  <a href="https://wa.me/923195140473?text=Hi%20Zulf-e-Aksiir!%20I%20would%20like%20to%20place%20an%20order." class="nav-wa" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.5-1.4C8.8 21.5 10.4 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.2-.5-4.5-1.3l-.3-.2-3.3.9.9-3.2-.2-.3A8 8 0 014 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8z"/></svg>
+    Order Now
+  </a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 1 — HOME
+══════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="particles"></canvas>
+
+    <!-- Background botanical doodles -->
+    <svg class="hero-leaves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g opacity=".06" stroke="var(--gold-lt)" fill="none" stroke-width="1">
+        <path d="M-40 700 C60 500 180 450 220 300 C260 150 200 80 280 40"/>
+        <path d="M1480 200 C1380 350 1300 380 1260 500 C1220 620 1280 700 1200 760"/>
+        <circle cx="120" cy="160" r="60" opacity=".5"/>
+        <circle cx="1320" cy="700" r="80" opacity=".5"/>
+        <path d="M600 50 C620 100 610 160 640 180" stroke-dasharray="4 8"/>
+        <path d="M840 820 C820 760 830 700 800 680" stroke-dasharray="4 8"/>
+      </g>
+      <!-- Small scattered dots -->
+      <g fill="var(--gold)" opacity=".15">
+        <circle cx="200" cy="300" r="3"/><circle cx="180" cy="560" r="2"/>
+        <circle cx="1260" cy="280" r="2"/><circle cx="1300" cy="540" r="3"/>
+        <circle cx="700" cy="80" r="2"/><circle cx="740" cy="820" r="2"/>
+      </g>
+    </svg>
+
+    <div class="hero-inner">
+      <!-- Left copy -->
+      <div class="hero-left">
+        <span class="hero-badge">Pure · Organic · Effective</span>
+        <h1 class="hero-headline">
+          An elixir<br>
+          <em>your hair</em><br>
+          has been waiting for.
+        </h1>
+        <p class="hero-sub">Rooted in centuries of botanical wisdom. Bottled fresh in every batch.</p>
+        <div class="hero-ctas">
+          <button class="btn-gold" onclick="showPage('product')">Explore the Oil →</button>
+        </div>
+      </div>
+
+      <!-- Centre: Bottle -->
+      <div class="bottle-wrap">
+        <div class="bottle-glow"></div>
+        <svg class="hero-bottle-svg" viewBox="0 0 160 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zulf-e-Aksiir bottle">
+          <!-- Shadow -->
+          <ellipse cx="80" cy="406" rx="52" ry="10" fill="rgba(0,0,0,0.25)"/>
+          <!-- Bottle body -->
+          <rect x="28" y="98" width="104" height="296" rx="14" fill="#4A2008"/>
+          <!-- Body gradient overlay -->
+          <rect x="28" y="98" width="104" height="296" rx="14" fill="url(#bottleGrad)"/>
+          <!-- Neck -->
+          <rect x="56" y="62" width="48" height="40" rx="5" fill="#4A2008"/>
+          <!-- Cap base -->
+          <rect x="48" y="40" width="64" height="26" rx="4" fill="#9B7A24"/>
+          <!-- Cap shine -->
+          <rect x="50" y="42" width="28" height="4" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <!-- Pump tube -->
+          <rect x="72" y="4" width="16" height="42" rx="6" fill="#C09028"/>
+          <!-- Pump head -->
+          <rect x="68" y="2" width="24" height="10" rx="5" fill="#D4A838"/>
+          <!-- Pump shine -->
+          <rect x="70" y="4" width="10" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/>
+          <!-- Main glass highlight (left) -->
+          <rect x="42" y="108" width="10" height="276" rx="5" fill="rgba(255,255,255,0.09)"/>
+          <!-- Secondary highlight (right) -->
+          <rect x="124" y="110" width="5" height="180" rx="2.5" fill="rgba(255,255,255,0.05)"/>
+          <!-- Green label -->
+          <rect x="28" y="184" width="104" height="130" fill="#1A3529"/>
+          <!-- Label top border -->
+          <rect x="28" y="184" width="104" height="2" fill="#C49428"/>
+          <!-- Label bottom border -->
+          <rect x="28" y="312" width="104" height="2" fill="#C49428"/>
+          <!-- Label inner ornament top -->
+          <rect x="36" y="192" width="88" height="1" fill="rgba(196,148,40,0.4)"/>
+          <!-- Label inner ornament bottom -->
+          <rect x="36" y="306" width="88" height="1" fill="rgba(196,148,40,0.4)"/>
+          <!-- Label gold ornament -->
+          <path d="M60 204 Q80 196 100 204" stroke="#C49428" stroke-width="1.5" fill="none" opacity=".7"/>
+          <path d="M60 300 Q80 308 100 300" stroke="#C49428" stroke-width="1.5" fill="none" opacity=".7"/>
+          <!-- Brand name text-block -->
+          <rect x="52" y="214" width="56" height="8" rx="2" fill="#E8C56A" opacity=".85"/>
+          <!-- Arabic/Urdu name area -->
+          <rect x="44" y="228" width="72" height="14" rx="2" fill="rgba(245,233,192,0.75)"/>
+          <!-- Sub text lines -->
+          <rect x="52" y="250" width="56" height="2.5" rx="1.2" fill="rgba(196,148,40,0.5)"/>
+          <rect x="48" y="260" width="64" height="2.5" rx="1.2" fill="rgba(245,233,192,0.25)"/>
+          <rect x="56" y="270" width="48" height="2.5" rx="1.2" fill="rgba(245,233,192,0.2)"/>
+          <rect x="50" y="283" width="60" height="2.5" rx="1.2" fill="rgba(196,148,40,0.35)"/>
+          <rect x="58" y="293" width="44" height="2" rx="1" fill="rgba(245,233,192,0.15)"/>
+          <!-- Bottle shoulder curve highlight -->
+          <path d="M44 102 Q56 96 80 96 Q104 96 116 102" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+          <!-- Bottle bottom edge -->
+          <ellipse cx="80" cy="392" rx="52" ry="7" fill="#351506"/>
+          <defs>
+            <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(0,0,0,0.35)"/>
+              <stop offset="30%" stop-color="rgba(0,0,0,0)"/>
+              <stop offset="70%" stop-color="rgba(0,0,0,0)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.4)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Right copy -->
+      <div class="hero-right">
+        <span class="hero-badge" style="text-align:left;display:block">Rs. 1,200 · Free delivery</span>
+        <h2 class="hero-headline" style="font-size:clamp(1.4rem,2.4vw,2.2rem)">
+          Nature's secret<br>for <em>thicker,<br>stronger</em> hair.
+        </h2>
+        <p class="hero-sub">Six cold-pressed botanicals. One seamless formula. No sulfates, no shortcuts.</p>
+        <div class="hero-ctas" style="justify-content:flex-start">
+          <a href="https://wa.me/923195140473?text=Hi%20Zulf-e-Aksiir!%20I%27d%20like%20to%20order%20the%20hair%20oil." class="btn-outline-lt" target="_blank">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>scroll</span>
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- THREE-WORD STRIP -->
+  <div class="strip">
+    <div class="strip-inner">
+      <span class="strip-word">Pure</span>
+      <span class="strip-dot" aria-hidden="true"></span>
+      <span class="strip-word">Organic</span>
+      <span class="strip-dot" aria-hidden="true"></span>
+      <span class="strip-word">Effective</span>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <div class="wrap">
+      <span class="eyebrow reveal">What it does</span>
+      <h2 class="disp reveal" style="--d:1;font-size:clamp(2rem,3vw,2.8rem);font-weight:400;color:var(--forest);max-width:480px;line-height:1.18">Three promises. Every single bottle.</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card reveal" style="--d:0">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 48 48"><path d="M24 4 C24 4 10 16 10 28 A14 14 0 0 0 38 28 C38 16 24 4 24 4Z"/><line x1="24" y1="32" x2="24" y2="44"/><line x1="18" y1="38" x2="30" y2="38"/></svg>
+          </div>
+          <div class="benefit-title">Stops Hair Fall</div>
+          <p class="benefit-desc">Strengthens roots from within. Most users notice significantly less shedding within two to three weeks of consistent use.</p>
+        </div>
+        <div class="benefit-card reveal" style="--d:1">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 48 48"><path d="M10 24 Q18 8 24 8 Q30 8 38 24 Q30 40 24 40 Q18 40 10 24Z"/><circle cx="24" cy="24" r="6"/></svg>
+          </div>
+          <div class="benefit-title">Restores Shine</div>
+          <p class="benefit-desc">Cold-pressed oils coat each strand without heaviness, returning the natural lustre that heat and chemical damage have stripped away.</p>
+        </div>
+        <div class="benefit-card reveal" style="--d:2">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 48 48"><path d="M24 6 C14 6 8 14 8 22 C8 34 20 44 24 44 C28 44 40 34 40 22 C40 14 34 6 24 6Z" opacity=".3"/><path d="M24 6 C24 6 14 18 14 26 A10 10 0 0 0 34 26 C34 18 24 6 24 6Z"/></svg>
+          </div>
+          <div class="benefit-title">Feeds the Scalp</div>
+          <p class="benefit-desc">Organic botanicals absorb deep into the scalp to reduce dryness and itchiness, creating the conditions healthy hair actually needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENT MARQUEE -->
+  <div class="ingr-belt">
+    <p class="ingr-label">Six ingredients. Chosen for a reason.</p>
+    <div class="ingr-track" aria-hidden="true">
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-amla"/></svg></div><span class="ingr-name">Amla Berry</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-hibiscus"/></svg></div><span class="ingr-name">Hibiscus</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-aloe"/></svg></div><span class="ingr-name">Aloe Vera</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-coconut"/></svg></div><span class="ingr-name">Coconut Oil</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-onion"/></svg></div><span class="ingr-name">Red Onion</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-drop"/></svg></div><span class="ingr-name">Castor Oil</span></div>
+      <!-- duplicate for seamless loop -->
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-amla"/></svg></div><span class="ingr-name">Amla Berry</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-hibiscus"/></svg></div><span class="ingr-name">Hibiscus</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-aloe"/></svg></div><span class="ingr-name">Aloe Vera</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-coconut"/></svg></div><span class="ingr-name">Coconut Oil</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-onion"/></svg></div><span class="ingr-name">Red Onion</span></div>
+      <div class="ingr-item"><div class="ingr-icon"><svg viewBox="0 0 48 48"><use href="#i-drop"/></svg></div><span class="ingr-name">Castor Oil</span></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="wrap">
+      <span class="eyebrow reveal">From real customers</span>
+      <h2 class="disp reveal" style="--d:1;font-size:clamp(1.8rem,2.8vw,2.4rem);font-weight:400;color:var(--forest)">What they noticed first.</h2>
+      <div class="tgrid">
+        <div class="tcard reveal" style="--d:0">
+          <div class="t-stars">
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+          </div>
+          <p class="tcard-quote">After three weeks I stopped losing hair on my brush. I genuinely did not expect it to work this fast — I had tried everything.</p>
+          <div class="t-author">
+            <div class="t-avatar">S</div>
+            <div>
+              <div class="t-name">Sana Fatima</div>
+              <div class="t-loc">Lahore</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard reveal" style="--d:1">
+          <div class="t-stars">
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+            <svg viewBox="0 0 12 12"><polygon points="6 1 7.5 4.5 11 4.9 8.5 7.3 9.2 11 6 9.2 2.8 11 3.5 7.3 1 4.9 4.5 4.5"/></svg>
+          </div>
+          <p class="tcard-quote">The shine was the first thing my mother noticed. She asked what I had done differently. It doesn't feel greasy at all — just healthy.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:var(--moss)">Z</div>
+            <div>
+              <div class="t-name">Zainab Mirza</div>
+              <div class="t-loc">Karachi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME CTA -->
+  <section class="home-cta">
+    <span class="eyebrow reveal">Your hair remembers every shortcut</span>
+    <h2 class="home-cta-title reveal disp" style="--d:1">
+      Give it what<br><em>it's owed.</em>
+    </h2>
+    <p class="home-cta-sub reveal" style="--d:2">One bottle. Six botanicals. Results you'll notice before you finish it.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative">
+      <button class="btn-gold reveal" style="--d:3" onclick="showPage('product')">See the product</button>
+      <a href="https://wa.me/923195140473?text=Hi%20Zulf-e-Aksiir!%20I%27d%20like%20to%20order%20the%20hair%20oil." class="btn-outline-lt reveal" style="--d:4" target="_blank">Order on WhatsApp — Rs. 1,200</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <div class="foot-logo">Zulf-e-Aksiir</div>
+        <p class="foot-tagline">Nature's secret for thicker, stronger, and healthier hair. Pure. Organic. Effective.</p>
+      </div>
+      <div>
+        <div class="foot-col-title">Pages</div>
+        <div class="foot-links">
+          <a href="#" onclick="showPage('home');return false">Home</a>
+          <a href="#" onclick="showPage('product');return false">Product</a>
+          <a href="#" onclick="showPage('made');return false">How It's Made</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">Order</div>
+        <div class="foot-links">
+          <a href="https://wa.me/923195140473" target="_blank">WhatsApp: 03195140473</a>
+          <a href="https://zulf-e-aksiir.myshopify.com" target="_blank">Shop on Shopify</a>
+          <a href="https://instagram.com/zulf_e_aksiir" target="_blank">Instagram: @zulf_e_aksiir</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Zulf-e-Aksiir</span>
+      <span>Made with care. Bottled with intention.</span>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 2 — PRODUCT
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-product">
+  <div style="background:var(--forest);padding-top:72px">
+    <div class="product-hero">
+      <div class="product-hero-img">
+        <svg class="product-bottle-lg" viewBox="0 0 160 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zulf-e-Aksiir bottle">
+          <ellipse cx="80" cy="406" rx="52" ry="10" fill="rgba(0,0,0,0.25)"/>
+          <rect x="28" y="98" width="104" height="296" rx="14" fill="#4A2008"/>
+          <rect x="28" y="98" width="104" height="296" rx="14" fill="url(#bottleGrad2)"/>
+          <rect x="56" y="62" width="48" height="40" rx="5" fill="#4A2008"/>
+          <rect x="48" y="40" width="64" height="26" rx="4" fill="#9B7A24"/>
+          <rect x="50" y="42" width="28" height="4" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="72" y="4" width="16" height="42" rx="6" fill="#C09028"/>
+          <rect x="68" y="2" width="24" height="10" rx="5" fill="#D4A838"/>
+          <rect x="70" y="4" width="10" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/>
+          <rect x="42" y="108" width="10" height="276" rx="5" fill="rgba(255,255,255,0.09)"/>
+          <rect x="124" y="110" width="5" height="180" rx="2.5" fill="rgba(255,255,255,0.05)"/>
+          <rect x="28" y="184" width="104" height="130" fill="#1A3529"/>
+          <rect x="28" y="184" width="104" height="2" fill="#C49428"/>
+          <rect x="28" y="312" width="104" height="2" fill="#C49428"/>
+          <rect x="36" y="192" width="88" height="1" fill="rgba(196,148,40,0.4)"/>
+          <rect x="36" y="306" width="88" height="1" fill="rgba(196,148,40,0.4)"/>
+          <path d="M60 204 Q80 196 100 204" stroke="#C49428" stroke-width="1.5" fill="none" opacity=".7"/>
+          <path d="M60 300 Q80 308 100 300" stroke="#C49428" stroke-width="1.5" fill="none" opacity=".7"/>
+          <rect x="52" y="214" width="56" height="8" rx="2" fill="#E8C56A" opacity=".85"/>
+          <rect x="44" y="228" width="72" height="14" rx="2" fill="rgba(245,233,192,0.75)"/>
+          <rect x="52" y="250" width="56" height="2.5" rx="1.2" fill="rgba(196,148,40,0.5)"/>
+          <rect x="48" y="260" width="64" height="2.5" rx="1.2" fill="rgba(245,233,192,0.25)"/>
+          <rect x="56" y="270" width="48" height="2.5" rx="1.2" fill="rgba(245,233,192,0.2)"/>
+          <rect x="50" y="283" width="60" height="2.5" rx="1.2" fill="rgba(196,148,40,0.35)"/>
+          <rect x="58" y="293" width="44" height="2" rx="1" fill="rgba(245,233,192,0.15)"/>
+          <path d="M44 102 Q56 96 80 96 Q104 96 116 102" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+          <ellipse cx="80" cy="392" rx="52" ry="7" fill="#351506"/>
+          <defs>
+            <linearGradient id="bottleGrad2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(0,0,0,0.35)"/><stop offset="30%" stop-color="rgba(0,0,0,0)"/>
+              <stop offset="70%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,0.4)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="product-copy">
+        <span class="eyebrow">The Product</span>
+        <h1 class="product-name disp">Zulf-e-<em>Aksiir</em></h1>
+        <p class="product-tagline">Pure Hair Elixir · 100ml · Cold Pressed Botanicals</p>
+        <div class="price-tag">
+          <span class="price-amount">1,200</span>
+          <span class="price-cur">PKR · Free delivery nationwide</span>
+        </div>
+        <p class="product-brief">Six cold-pressed botanicals in one seamless formula. No sulfates. No mineral oil. No fillers. Just the ingredients your hair follicles have been asking for, in the ratios that actually work.</p>
+        <div class="product-actions">
+          <a href="https://wa.me/923195140473?text=Hi!%20I%27d%20like%20to%20order%20Zulf-e-Aksiir%20hair%20oil%20(Rs.%201%2C200)." class="btn-gold" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--forest)"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.5-1.4C8.8 21.5 10.4 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+            Order on WhatsApp
+          </a>
+          <button class="btn-outline-lt" onclick="showPage('made')">How it's made →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENEFITS LIST -->
+  <section class="prod-benefits">
+    <div class="wrap">
+      <span class="eyebrow reveal">Five things it does</span>
+      <h2 class="disp reveal" style="--d:1;font-size:clamp(1.9rem,2.8vw,2.6rem);font-weight:400;color:var(--forest)">Results people notice first.</h2>
+      <div class="blist">
+        <div class="bitem reveal" style="--d:0"><span class="bitem-num">01</span><div><div class="bitem-title">Reduces Hair Fall</div><p class="bitem-desc">Amla and onion extract reinforce the root structure, reducing shedding from the cause rather than masking it.</p></div></div>
+        <div class="bitem reveal" style="--d:1"><span class="bitem-num">02</span><div><div class="bitem-title">Promotes Hair Growth</div><p class="bitem-desc">Castor oil improves follicle blood circulation, activating dormant follicles and encouraging new growth.</p></div></div>
+        <div class="bitem reveal" style="--d:0"><span class="bitem-num">03</span><div><div class="bitem-title">Removes Dandruff</div><p class="bitem-desc">Aloe vera's antifungal properties address the root cause of flaking, while soothing any associated scalp irritation.</p></div></div>
+        <div class="bitem reveal" style="--d:1"><span class="bitem-num">04</span><div><div class="bitem-title">Adds Lasting Shine</div><p class="bitem-desc">Coconut oil coats the hair shaft with a fine, non-greasy sheen that reflects light and softens texture.</p></div></div>
+        <div class="bitem reveal" style="--d:0"><span class="bitem-num">05</span><div><div class="bitem-title">Soothes the Scalp</div><p class="bitem-desc">Hibiscus extract calms inflammation and reduces itchiness, restoring the scalp's natural moisture balance.</p></div></div>
+        <div class="bitem reveal" style="--d:1"><span class="bitem-num">+</span><div><div class="bitem-title">No Harmful Additives</div><p class="bitem-desc">Free from sulfates, parabens, mineral oil, and synthetic fragrances. What's in the bottle is what's on the label.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENT CARDS -->
+  <section class="prod-ingr">
+    <div class="wrap">
+      <span class="eyebrow reveal">Inside every bottle</span>
+      <h2 class="disp reveal" style="--d:1;font-size:clamp(1.9rem,2.8vw,2.6rem);font-weight:400;color:var(--gold-pale)">Six ingredients. Each one earned its place.</h2>
+      <div class="ingr-grid">
+        <div class="ingr-card reveal" style="--d:0"><div class="ingr-card-icon"><svg viewBox="0 0 48 48"><use href="#i-amla"/></svg></div><div class="ingr-card-name">Amla Berry</div><p class="ingr-card-role">Vitamin C powerhouse. Strengthens the hair shaft, prevents premature greying, and feeds roots with antioxidants.</p></div>
+        <div class="ingr-card reveal" style="--d:1"><div class="ingr-card-icon"><svg viewBox="0 0 48 48"><use href="#i-hibiscus"/></svg></div><div class="ingr-card-name">Hibiscus</div><p class="ingr-card-role">Stimulates circulation at the scalp and softens hair fibres, making each strand more elastic and resistant to breakage.</p></div>
+        <div class="ingr-card reveal" style="--d:2"><div class="ingr-card-icon"><svg viewBox="0 0 48 48"><use href="#i-aloe"/></svg></div><div class="ingr-card-name">Aloe Vera</div><p class="ingr-card-role">Locks moisture into each strand, soothes a dry scalp, and forms a light protective layer against humidity and heat.</p></div>
+        <div class="ingr-card reveal" style="--d:0"><div class="ingr-card-icon"><svg viewBox="0 0 48 48"><use href="#i-coconut"/></svg></div><div class="ingr-card-name">Coconut Oil</div><p class="ingr-card-role">Cold-pressed to retain lauric acid, which penetrates the hair shaft — unlike most oils that sit on the surface.</p></div>
+        <div class="ingr-card reveal" style="--d:1"><div class="ingr-card-icon"><svg viewBox="0 0 48 48"><use href="#i-onion"/></svg></div><div class="ingr-card-name">Red Onion</div><p class="ingr-card-role">Rich in sulphur compounds that rebuild the keratin matrix and restart the natural growth cycle in dormant follicles.</p></div>
+        <div class="ingr-card reveal" style="--d:2"><div class="ingr-card-icon"><svg viewBox="0 0 48 48"><use href="#i-drop"/></svg></div><div class="ingr-card-name">Castor Oil</div><p class="ingr-card-role">Ricinoleic acid improves scalp blood flow and coats the hair in a conditioning layer that visibly reduces frizz.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="how-use">
+    <div class="wrap">
+      <span class="eyebrow reveal">Application</span>
+      <h2 class="disp reveal" style="--d:1;font-size:clamp(1.9rem,2.8vw,2.6rem);font-weight:400;color:var(--forest)">Three steps. That's all.</h2>
+      <div class="htu-steps">
+        <div class="htu-step reveal" style="--d:0"><div class="htu-n">1</div><div class="htu-title">Apply to scalp</div><p class="htu-desc">Warm a few drops between your palms. Section your hair and massage gently from root to tip, focusing on the scalp.</p></div>
+        <div class="htu-step reveal" style="--d:1"><div class="htu-n">2</div><div class="htu-title">Leave overnight</div><p class="htu-desc">For best results, leave the oil in for at least four hours — overnight is ideal. Wrap in a warm towel for deeper absorption.</p></div>
+        <div class="htu-step reveal" style="--d:2"><div class="htu-n">3</div><div class="htu-title">Wash and see</div><p class="htu-desc">Wash with a mild shampoo. Repeat two to three times per week. Most people notice a difference within 21 days.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" style="padding:90px 5vw">
+    <h2 class="closing-title disp">Ready to start?</h2>
+    <p class="closing-sub">Order over WhatsApp and have it at your door within days.</p>
+    <a href="https://wa.me/923195140473?text=Hi!%20I%27d%20like%20to%20order%20Zulf-e-Aksiir%20(Rs.%201%2C200)." class="btn-gold" target="_blank" style="position:relative;z-index:1">Order Now — Rs. 1,200</a>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div><div class="foot-logo">Zulf-e-Aksiir</div><p class="foot-tagline">Nature's secret for thicker, stronger, and healthier hair. Pure. Organic. Effective.</p></div>
+      <div><div class="foot-col-title">Pages</div><div class="foot-links"><a href="#" onclick="showPage('home');return false">Home</a><a href="#" onclick="showPage('product');return false">Product</a><a href="#" onclick="showPage('made');return false">How It's Made</a></div></div>
+      <div><div class="foot-col-title">Order</div><div class="foot-links"><a href="https://wa.me/923195140473" target="_blank">WhatsApp: 03195140473</a><a href="https://zulf-e-aksiir.myshopify.com" target="_blank">Shop on Shopify</a><a href="https://instagram.com/zulf_e_aksiir" target="_blank">@zulf_e_aksiir</a></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Zulf-e-Aksiir</span><span>Made with care. Bottled with intention.</span></div>
+  </footer>
+</div><!-- /page-product -->
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 3 — HOW IT'S MADE
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-made">
+
+  <section class="made-hero">
+    <p class="made-hero-eyebrow">The Process</p>
+    <h1 class="made-hero-title disp">From <em>root</em> to ritual.</h1>
+    <p class="made-hero-sub">Every bottle of Zulf-e-Aksiir starts with a plant and ends with a promise. Here's what happens in between.</p>
+  </section>
+
+  <!-- PROCESS TIMELINE -->
+  <section class="process">
+    <div class="wrap">
+      <span class="eyebrow reveal">How it's made</span>
+      <h2 class="disp reveal" style="--d:1;font-size:clamp(1.9rem,2.8vw,2.6rem);font-weight:400;color:var(--forest);margin-bottom:0">Four careful steps.</h2>
+      <div class="process-steps">
+        <div class="p-step reveal" style="--d:0">
+          <div class="p-step-icon"><svg viewBox="0 0 56 56"><use href="#i-harvest"/></svg></div>
+          <div class="p-step-body">
+            <span class="p-step-label">Step One</span>
+            <h3 class="p-step-title disp">The Harvest</h3>
+            <p class="p-step-desc">Each botanical is sourced at peak potency — amla picked when fully ripened, hibiscus dried within hours of harvest, aloe vera freshly extracted. We work with growers who understand that the quality of the plant determines the quality of the oil.</p>
+          </div>
+        </div>
+        <div class="p-step reveal" style="--d:0">
+          <div class="p-step-icon"><svg viewBox="0 0 56 56"><use href="#i-press"/></svg></div>
+          <div class="p-step-body">
+            <span class="p-step-label">Step Two</span>
+            <h3 class="p-step-title disp">Cold Pressing</h3>
+            <p class="p-step-desc">Heat destroys delicate compounds. Every oil in the formula is extracted cold — no steam, no solvents, no shortcuts. Cold pressing preserves the fatty acids, vitamins, and phytochemicals that make each ingredient effective. This step takes longer and yields less. We do it anyway.</p>
+          </div>
+        </div>
+        <div class="p-step reveal" style="--d:0">
+          <div class="p-step-icon"><svg viewBox="0 0 56 56"><use href="#i-blend"/></svg></div>
+          <div class="p-step-body">
+            <span class="p-step-label">Step Three</span>
+            <h3 class="p-step-title disp">The Blend</h3>
+            <p class="p-step-desc">The six ingredients are combined in specific ratios developed through months of testing. Too much castor and the oil becomes heavy. Too little amla and the formula loses its protective edge. The blend is the formula — proprietary, consistent, and rechecked with every batch.</p>
+          </div>
+        </div>
+        <div class="p-step reveal" style="--d:0">
+          <div class="p-step-icon"><svg viewBox="0 0 56 56"><use href="#i-seal"/></svg></div>
+          <div class="p-step-body">
+            <span class="p-step-label">Step Four</span>
+            <h3 class="p-step-title disp">Bottled Fresh</h3>
+            <p class="p-step-desc">Once blended, the oil is filled and sealed immediately — no warehousing, no exposure to light or air. The amber glass is chosen deliberately: it filters UV rays that degrade the botanicals. What leaves our hands is as potent as the day it was made.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PURITY PLEDGE -->
+  <section class="pledge">
+    <div class="wrap">
+      <span class="eyebrow reveal">Our promise</span>
+      <h2 class="disp reveal" style="--d:1;font-size:clamp(1.9rem,2.8vw,2.6rem);font-weight:400;color:var(--gold-pale)">What we will never put in this bottle.</h2>
+      <div class="pledge-grid">
+        <div class="pledge-card reveal" style="--d:0">
+          <div class="pledge-card-symbol">✕</div>
+          <div class="pledge-card-title">No Mineral Oil</div>
+          <p class="pledge-card-desc">Mineral oil coats the scalp without absorbing — it creates the appearance of moisture while blocking the pores that need to breathe. We don't use it.</p>
+        </div>
+        <div class="pledge-card reveal" style="--d:1">
+          <div class="pledge-card-symbol">✕</div>
+          <div class="pledge-card-title">No Sulfates</div>
+          <p class="pledge-card-desc">Sulfates strip the scalp of its natural oils, causing dryness and irritation. Our formula doesn't include them, and never has.</p>
+        </div>
+        <div class="pledge-card reveal" style="--d:2">
+          <div class="pledge-card-symbol">✕</div>
+          <div class="pledge-card-title">No Synthetic Fragrance</div>
+          <p class="pledge-card-desc">Artificial fragrance hides poor ingredients. The mild natural scent of Zulf-e-Aksiir comes entirely from its botanicals — nothing added to mask anything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <h2 class="closing-title disp">Now that you know <em>what's inside,</em></h2>
+    <p class="closing-sub">Try it for 21 days. If your hair doesn't feel different, we'd genuinely like to hear why.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1">
+      <a href="https://wa.me/923195140473?text=Hi!%20I%27d%20like%20to%20order%20Zulf-e-Aksiir." class="btn-gold" target="_blank">Order — Rs. 1,200</a>
+      <button class="btn-outline-lt" onclick="showPage('product')">See full product details</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div><div class="foot-logo">Zulf-e-Aksiir</div><p class="foot-tagline">Nature's secret for thicker, stronger, and healthier hair. Pure. Organic. Effective.</p></div>
+      <div><div class="foot-col-title">Pages</div><div class="foot-links"><a href="#" onclick="showPage('home');return false">Home</a><a href="#" onclick="showPage('product');return false">Product</a><a href="#" onclick="showPage('made');return false">How It's Made</a></div></div>
+      <div><div class="foot-col-title">Order</div><div class="foot-links"><a href="https://wa.me/923195140473" target="_blank">WhatsApp: 03195140473</a><a href="https://zulf-e-aksiir.myshopify.com" target="_blank">Shop on Shopify</a><a href="https://instagram.com/zulf_e_aksiir" target="_blank">@zulf_e_aksiir</a></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Zulf-e-Aksiir</span><span>Made with care. Bottled with intention.</span></div>
+  </footer>
+</div><!-- /page-made -->
+
+<script>
+// ─── PAGE SWITCHING ───
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = { home: 0, product: 1, made: 2 };
+  if (tabs[map[id]]) tabs[map[id]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(initReveal, 200);
+}
+
+// ─── NAV SCROLL ───
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('lit', window.scrollY > 60);
+}, { passive: true });
+
+// ─── MOBILE NAV TOGGLE ───
+const navToggle = document.getElementById('nav-toggle');
+const navTabsEl = document.querySelector('.nav-tabs');
+if (navToggle && navTabsEl) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navTabsEl.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  // Close when a nav tab is clicked
+  navTabsEl.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => {
+    navTabsEl.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }));
+  // Ensure menu resets when resizing to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) {
+      navTabsEl.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+}
+
+// ─── SCROLL REVEAL ───
+function initReveal() {
+  const els = document.querySelectorAll('.page.active .reveal:not(.vis)');
+  if (!els.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }});
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+}
+initReveal();
+
+// ─── GOLD PARTICLE CANVAS ───
+const canvas = document.getElementById('particles');
+if (canvas) {
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function makeParticle() {
+    return {
+      x: W * (.32 + Math.random() * .36),
+      y: H * (.55 + Math.random() * .2),
+      r: .8 + Math.random() * 1.4,
+      vy: -(0.3 + Math.random() * 0.5),
+      vx: (Math.random() - .5) * 0.3,
+      life: 0,
+      maxLife: 120 + Math.random() * 140,
+      alpha: 0,
+    };
+  }
+
+  for (let i = 0; i < 28; i++) { const p = makeParticle(); p.life = Math.random() * p.maxLife; particles.push(p); }
+
+  function tick() {
+    if (!document.getElementById('page-home').classList.contains('active')) { requestAnimationFrame(tick); return; }
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach((p, i) => {
+      p.life++;
+      if (p.life > p.maxLife) { particles[i] = makeParticle(); return; }
+      const prog = p.life / p.maxLife;
+      p.alpha = prog < .15 ? prog / .15 : prog > .75 ? 1 - (prog - .75) / .25 : 1;
+      p.x += p.vx; p.y += p.vy;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(196,148,40,${p.alpha * 0.45})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+</script>
+</body>
+</html>
